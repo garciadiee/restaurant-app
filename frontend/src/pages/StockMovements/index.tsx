@@ -1,5 +1,6 @@
 import { useEffect, useState, FormEvent } from 'react';
 import api from '../../api/client';
+import { getErrorMessage } from '../../api/utils';
 import { StockMovement, Product } from '../../api/types';
 import { useAuth } from '../../auth/AuthContext';
 
@@ -12,6 +13,7 @@ export default function StockMovementsPage() {
   const [type, setType] = useState<'IN' | 'OUT'>('IN');
   const [quantity, setQuantity] = useState('');
   const [reason, setReason] = useState('');
+  const [error, setError] = useState('');
 
   const load = () => {
     api.get<StockMovement[]>('/stock-movements').then((r) => setMovements(r.data));
@@ -22,15 +24,20 @@ export default function StockMovementsPage() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    await api.post('/stock-movements', {
-      productId: Number(productId),
-      type,
-      quantity: Number(quantity),
-      reason: reason || undefined,
-    });
-    setQuantity('');
-    setReason('');
-    load();
+    setError('');
+    try {
+      await api.post('/stock-movements', {
+        productId: Number(productId),
+        type,
+        quantity: Number(quantity),
+        reason: reason || undefined,
+      });
+      setQuantity('');
+      setReason('');
+      load();
+    } catch (err) {
+      setError(getErrorMessage(err));
+    }
   };
 
   return (
@@ -66,11 +73,13 @@ export default function StockMovementsPage() {
               <label>Reason (optional)</label>
               <input value={reason} onChange={(e) => setReason(e.target.value)} />
             </div>
+            {error && <p className="form-error">{error}</p>}
             <button type="submit" className="btn btn-primary">Record</button>
           </form>
         </div>
       )}
 
+      <div className="table-wrapper">
       <table>
         <thead>
           <tr>
@@ -100,6 +109,7 @@ export default function StockMovementsPage() {
           )}
         </tbody>
       </table>
+      </div>
     </>
   );
 }

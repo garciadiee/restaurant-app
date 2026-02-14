@@ -1,5 +1,6 @@
 import { useEffect, useState, FormEvent } from 'react';
 import api from '../../api/client';
+import { getErrorMessage } from '../../api/utils';
 import { PurchaseRequest, Product } from '../../api/types';
 import { useAuth } from '../../auth/AuthContext';
 
@@ -11,6 +12,7 @@ export default function PurchaseRequestsPage() {
   const [productId, setProductId] = useState('');
   const [quantity, setQuantity] = useState('');
   const [notes, setNotes] = useState('');
+  const [error, setError] = useState('');
 
   const load = () => {
     api.get<PurchaseRequest[]>('/purchase-requests').then((r) => setRequests(r.data));
@@ -21,19 +23,28 @@ export default function PurchaseRequestsPage() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    await api.post('/purchase-requests', {
-      productId: Number(productId),
-      quantity: Number(quantity),
-      notes: notes || undefined,
-    });
-    setQuantity('');
-    setNotes('');
-    load();
+    setError('');
+    try {
+      await api.post('/purchase-requests', {
+        productId: Number(productId),
+        quantity: Number(quantity),
+        notes: notes || undefined,
+      });
+      setQuantity('');
+      setNotes('');
+      load();
+    } catch (err) {
+      setError(getErrorMessage(err));
+    }
   };
 
   const updateStatus = async (id: number, status: 'APPROVED' | 'REJECTED') => {
-    await api.patch(`/purchase-requests/${id}/status`, { status });
-    load();
+    try {
+      await api.patch(`/purchase-requests/${id}/status`, { status });
+      load();
+    } catch (err) {
+      setError(getErrorMessage(err));
+    }
   };
 
   return (
@@ -61,10 +72,12 @@ export default function PurchaseRequestsPage() {
             <label>Notes (optional)</label>
             <textarea value={notes} onChange={(e) => setNotes(e.target.value)} />
           </div>
+          {error && <p className="form-error">{error}</p>}
           <button type="submit" className="btn btn-primary">Submit Request</button>
         </form>
       </div>
 
+      <div className="table-wrapper">
       <table>
         <thead>
           <tr>
@@ -112,6 +125,7 @@ export default function PurchaseRequestsPage() {
           )}
         </tbody>
       </table>
+      </div>
     </>
   );
 }

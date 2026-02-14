@@ -1,5 +1,6 @@
 import { useEffect, useState, FormEvent } from 'react';
 import api from '../../api/client';
+import { getErrorMessage } from '../../api/utils';
 import { Product } from '../../api/types';
 import { useAuth } from '../../auth/AuthContext';
 
@@ -9,6 +10,7 @@ export default function ProductsPage() {
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [unit, setUnit] = useState('units');
+  const [error, setError] = useState('');
 
   const load = () => api.get<Product[]>('/products').then((r) => setProducts(r.data));
 
@@ -16,11 +18,16 @@ export default function ProductsPage() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    await api.post('/products', { name, description: description || undefined, unit });
-    setName('');
-    setDescription('');
-    setUnit('units');
-    load();
+    setError('');
+    try {
+      await api.post('/products', { name, description: description || undefined, unit });
+      setName('');
+      setDescription('');
+      setUnit('units');
+      load();
+    } catch (err) {
+      setError(getErrorMessage(err));
+    }
   };
 
   return (
@@ -48,11 +55,13 @@ export default function ProductsPage() {
                 <option value="boxes">Boxes</option>
               </select>
             </div>
+            {error && <p className="form-error">{error}</p>}
             <button type="submit" className="btn btn-primary">Add</button>
           </form>
         </div>
       )}
 
+      <div className="table-wrapper">
       <table>
         <thead>
           <tr>
@@ -80,6 +89,7 @@ export default function ProductsPage() {
           )}
         </tbody>
       </table>
+      </div>
     </>
   );
 }

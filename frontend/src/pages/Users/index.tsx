@@ -1,6 +1,7 @@
 import { useEffect, useState, FormEvent } from 'react';
 import { Navigate } from 'react-router-dom';
 import api from '../../api/client';
+import { getErrorMessage } from '../../api/utils';
 import { User } from '../../api/types';
 import { useAuth } from '../../auth/AuthContext';
 
@@ -11,6 +12,7 @@ export default function UsersPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [role, setRole] = useState<'EMPLOYEE' | 'ADMIN'>('EMPLOYEE');
+  const [error, setError] = useState('');
 
   if (!isAdmin) return <Navigate to="/products" replace />;
 
@@ -20,12 +22,17 @@ export default function UsersPage() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    await api.post('/users', { name, email, password, role });
-    setName('');
-    setEmail('');
-    setPassword('');
-    setRole('EMPLOYEE');
-    load();
+    setError('');
+    try {
+      await api.post('/users', { name, email, password, role });
+      setName('');
+      setEmail('');
+      setPassword('');
+      setRole('EMPLOYEE');
+      load();
+    } catch (err) {
+      setError(getErrorMessage(err));
+    }
   };
 
   return (
@@ -55,10 +62,12 @@ export default function UsersPage() {
               <option value="ADMIN">Admin</option>
             </select>
           </div>
+          {error && <p className="form-error">{error}</p>}
           <button type="submit" className="btn btn-primary">Add</button>
         </form>
       </div>
 
+      <div className="table-wrapper">
       <table>
         <thead>
           <tr>
@@ -84,6 +93,7 @@ export default function UsersPage() {
           )}
         </tbody>
       </table>
+      </div>
     </>
   );
 }
