@@ -1,6 +1,7 @@
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect } from 'react';
+import type { ReactNode } from 'react';
 import api from '../api/client';
-import { User } from '../api/types';
+import type { User } from '../api/types';
 
 interface AuthState {
   user: User | null;

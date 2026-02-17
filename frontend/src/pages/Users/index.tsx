@@ -1,8 +1,9 @@
-import { useEffect, useState, FormEvent } from 'react';
+import { useEffect, useState } from 'react';
+import type { FormEvent } from 'react';
 import { Navigate } from 'react-router-dom';
 import api from '../../api/client';
 import { getErrorMessage } from '../../api/utils';
-import { User } from '../../api/types';
+import type { User } from '../../api/types';
 import { useAuth } from '../../auth/AuthContext';
 
 export default function UsersPage() {
@@ -37,33 +38,33 @@ export default function UsersPage() {
 
   return (
     <>
-      <h1>Users</h1>
+      <h1>Usuarios</h1>
 
       <div className="form-card">
-        <h2>Add User</h2>
+        <h2>Agregar Usuario</h2>
         <form onSubmit={handleSubmit}>
           <div className="form-group">
-            <label>Name</label>
+            <label>Nombre</label>
             <input value={name} onChange={(e) => setName(e.target.value)} required />
           </div>
           <div className="form-group">
-            <label>Email</label>
+            <label>Correo electrónico</label>
             <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
           </div>
           <div className="form-group">
-            <label>Password</label>
+            <label>Contraseña</label>
             <input type="password" value={password} onChange={(e) => setPassword(e.target.value)}
               required minLength={6} />
           </div>
           <div className="form-group">
-            <label>Role</label>
+            <label>Rol</label>
             <select value={role} onChange={(e) => setRole(e.target.value as 'EMPLOYEE' | 'ADMIN')}>
-              <option value="EMPLOYEE">Employee</option>
-              <option value="ADMIN">Admin</option>
+              <option value="EMPLOYEE">Empleado</option>
+              <option value="ADMIN">Administrador</option>
             </select>
           </div>
           {error && <p className="form-error">{error}</p>}
-          <button type="submit" className="btn btn-primary">Add</button>
+          <button type="submit" className="btn btn-primary">Agregar</button>
         </form>
       </div>
 
@@ -72,10 +73,10 @@ export default function UsersPage() {
         <thead>
           <tr>
             <th>ID</th>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Role</th>
-            <th>Created</th>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Rol</th>
+            <th>Creado</th>
           </tr>
         </thead>
         <tbody>
@@ -89,7 +90,7 @@ export default function UsersPage() {
             </tr>
           ))}
           {users.length === 0 && (
-            <tr><td colSpan={5} style={{ textAlign: 'center', color: '#94a3b8' }}>No users yet</td></tr>
+            <tr><td colSpan={5} style={{ textAlign: 'center', color: '#94a3b8' }}>No hay usuarios aún</td></tr>
           )}
         </tbody>
       </table>

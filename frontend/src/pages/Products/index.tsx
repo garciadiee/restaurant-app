@@ -1,15 +1,14 @@
-import { useEffect, useState, FormEvent } from 'react';
+import { useEffect, useState } from 'react';
+import type { FormEvent } from 'react';
 import api from '../../api/client';
 import { getErrorMessage } from '../../api/utils';
-import { Product } from '../../api/types';
-import { useAuth } from '../../auth/AuthContext';
+import type { Product } from '../../api/types';
 
 export default function ProductsPage() {
-  const { isAdmin } = useAuth();
   const [products, setProducts] = useState<Product[]>([]);
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
-  const [unit, setUnit] = useState('units');
+  const [unit, setUnit] = useState('unidades');
   const [error, setError] = useState('');
 
   const load = () => api.get<Product[]>('/products').then((r) => setProducts(r.data));
@@ -23,7 +22,7 @@ export default function ProductsPage() {
       await api.post('/products', { name, description: description || undefined, unit });
       setName('');
       setDescription('');
-      setUnit('units');
+      setUnit('unidades');
       load();
     } catch (err) {
       setError(getErrorMessage(err));
@@ -32,43 +31,41 @@ export default function ProductsPage() {
 
   return (
     <>
-      <h1>Products</h1>
+      <h1>Productos</h1>
 
-      {isAdmin && (
-        <div className="form-card">
-          <h2>Add Product</h2>
-          <form onSubmit={handleSubmit}>
-            <div className="form-group">
-              <label>Name</label>
-              <input value={name} onChange={(e) => setName(e.target.value)} required />
-            </div>
-            <div className="form-group">
-              <label>Description</label>
-              <input value={description} onChange={(e) => setDescription(e.target.value)} />
-            </div>
-            <div className="form-group">
-              <label>Unit</label>
-              <select value={unit} onChange={(e) => setUnit(e.target.value)}>
-                <option value="units">Units</option>
-                <option value="kg">Kg</option>
-                <option value="liters">Liters</option>
-                <option value="boxes">Boxes</option>
-              </select>
-            </div>
-            {error && <p className="form-error">{error}</p>}
-            <button type="submit" className="btn btn-primary">Add</button>
-          </form>
-        </div>
-      )}
+      <div className="form-card">
+        <h2>Agregar Producto</h2>
+        <form onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label>Nombre</label>
+            <input value={name} onChange={(e) => setName(e.target.value)} required />
+          </div>
+          <div className="form-group">
+            <label>Descripción</label>
+            <input value={description} onChange={(e) => setDescription(e.target.value)} />
+          </div>
+          <div className="form-group">
+            <label>Unidad</label>
+            <select value={unit} onChange={(e) => setUnit(e.target.value)}>
+              <option value="unidades">Unidades</option>
+              <option value="kg">Kg</option>
+              <option value="litros">Litros</option>
+              <option value="cajas">Cajas</option>
+            </select>
+          </div>
+          {error && <p className="form-error">{error}</p>}
+          <button type="submit" className="btn btn-primary">Agregar</button>
+        </form>
+      </div>
 
       <div className="table-wrapper">
       <table>
         <thead>
           <tr>
             <th>ID</th>
-            <th>Name</th>
-            <th>Description</th>
-            <th>Unit</th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Unidad</th>
             <th>Stock</th>
           </tr>
         </thead>
@@ -85,7 +82,7 @@ export default function ProductsPage() {
             </tr>
           ))}
           {products.length === 0 && (
-            <tr><td colSpan={5} style={{ textAlign: 'center', color: '#94a3b8' }}>No products yet</td></tr>
+            <tr><td colSpan={5} style={{ textAlign: 'center', color: '#94a3b8' }}>No hay productos aún</td></tr>
           )}
         </tbody>
       </table>

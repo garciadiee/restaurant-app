@@ -21,19 +21,19 @@ export default function Layout() {
       </button>
       <div className={`sidebar-overlay ${menuOpen ? 'open' : ''}`} onClick={closeMenu} />
       <nav className={`sidebar ${menuOpen ? 'open' : ''}`}>
-        <h2>Restaurant</h2>
+        <h2>Restaurante</h2>
         <NavLink to="/products" className={navClassName} onClick={closeMenu}>
-          Products
+          Productos
         </NavLink>
         <NavLink to="/stock-movements" className={navClassName} onClick={closeMenu}>
-          Stock Movements
+          Movimientos de Stock
         </NavLink>
         <NavLink to="/purchase-requests" className={navClassName} onClick={closeMenu}>
-          Purchase Requests
+          Solicitudes de Compra
         </NavLink>
         {isAdmin && (
           <NavLink to="/users" className={navClassName} onClick={closeMenu}>
-            Users
+            Usuarios
           </NavLink>
         )}
         <div className="sidebar-footer">
@@ -41,7 +41,7 @@ export default function Layout() {
             <span className="sidebar-user-name">{user.name}</span>
             <span className={`badge badge-${user.role.toLowerCase()}`}>{user.role}</span>
           </div>
-          <button className="btn-logout" onClick={logout}>Logout</button>
+          <button className="btn-logout" onClick={logout}>Cerrar sesión</button>
         </div>
       </nav>
       <main className="main">

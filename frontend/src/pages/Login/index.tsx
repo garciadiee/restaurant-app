@@ -22,48 +22,48 @@ export default function LoginPage() {
       }
       navigate('/products');
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Something went wrong');
+      setError(err.response?.data?.message || 'Algo salió mal');
     }
   };
 
   return (
     <div className="login-page">
       <div className="login-card">
-        <h1>Restaurant</h1>
+        <h1>Restaurante</h1>
         <div className="login-tabs">
           <button
             className={`login-tab ${!isRegister ? 'active' : ''}`}
             onClick={() => setIsRegister(false)}
           >
-            Login
+            Iniciar sesión
           </button>
           <button
             className={`login-tab ${isRegister ? 'active' : ''}`}
             onClick={() => setIsRegister(true)}
           >
-            Register
+            Registrarse
           </button>
         </div>
 
         <form onSubmit={handleSubmit}>
           {isRegister && (
             <div className="form-group">
-              <label>Name</label>
+              <label>Nombre</label>
               <input value={name} onChange={(e) => setName(e.target.value)} required />
             </div>
           )}
           <div className="form-group">
-            <label>Email</label>
+            <label>Correo electrónico</label>
             <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
           </div>
           <div className="form-group">
-            <label>Password</label>
+            <label>Contraseña</label>
             <input type="password" value={password} onChange={(e) => setPassword(e.target.value)}
               required minLength={6} />
           </div>
           {error && <p className="login-error">{error}</p>}
           <button type="submit" className="btn btn-primary" style={{ width: '100%' }}>
-            {isRegister ? 'Create Account' : 'Sign In'}
+            {isRegister ? 'Crear cuenta' : 'Ingresar'}
           </button>
         </form>
       </div>

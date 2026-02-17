@@ -21,6 +21,7 @@ export default function App() {
             <Route path="/purchase-requests" element={<PurchaseRequestsPage />} />
             <Route path="/users" element={<UsersPage />} />
           </Route>
+          <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
       </AuthProvider>
     </BrowserRouter>

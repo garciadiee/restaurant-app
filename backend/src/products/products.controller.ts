@@ -12,7 +12,7 @@ export class ProductsController {
   constructor(private readonly productsService: ProductsService) {}
 
   @Post()
-  @Roles(Role.ADMIN)
+  @Roles(Role.ADMIN, Role.EMPLOYEE)
   create(@Body() dto: CreateProductDto) {
     return this.productsService.create(dto);
   }
